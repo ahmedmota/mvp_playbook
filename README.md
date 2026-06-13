@@ -85,6 +85,34 @@ To use this system, you run these playbooks in order:
 
 ---
 
+## ▶️ How to Run It (use slash commands)
+
+Each playbook is installed as a Claude Code skill, so the most reliable way to drive the pipeline is to **invoke each phase explicitly as a slash command**. This forces the right skill to load instead of relying on auto-detection — which can otherwise lose to Claude's default "let me just start planning" behavior and skip straight to tech-stack questions.
+
+Run them in order, feeding each output into the next:
+
+```
+/research-playbook        <one-line description of your idea>
+/brd-prd-playbook
+/architecture-playbook
+/user-story-playbook
+/code-builder-playbook
+```
+
+Then start the build:
+
+```
+Start working on the tickets based on CLAUDE.md.
+```
+
+Anything you type after a command is passed in as context, so `/research-playbook an IDE like cmux for Windows` kicks off Phase 1 directly — no plan mode, no premature tech-stack questions.
+
+> **Why slash commands over plain prompts?** A prompt like *"build me an X"* reads as a coding task, so Claude tends to jump into planning and skip validation. Typing `/research-playbook` explicitly loads that skill's instructions and runs the BUILD/PIVOT/STOP gate first. If you already have a BRD + PRD, you can jump straight to `/architecture-playbook` or `/code-builder-playbook`.
+
+Confirm the skills are available by typing `/` in Claude Code and checking the autocomplete list, or run `/skills`.
+
+---
+
 ## 🛠 Example Walkthrough: Building a Sentiment Analysis App
 
 Here is exactly how the pipeline functions if you asked it to build an app tracking Reddit sentiment on stocks:
